@@ -1,0 +1,7 @@
+Fonts in this folder are licensed under the SIL Open Font License, Version 1.1
+https://openfontlicense.org
+
+- Mali (Copyright the Mali Project Authors) https://github.com/cadsondemak/Mali
+- IBM Plex Sans Thai Looped (Copyright IBM Corp.) https://github.com/IBM/plex
+
+Downloaded from Google Fonts (Thai and Latin subsets) on 2026-12-23.

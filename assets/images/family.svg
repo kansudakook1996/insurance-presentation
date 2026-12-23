@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400">
+  <circle cx="240" cy="205" r="180" fill="#DCF1FA"/>
+  <circle cx="404" cy="70" r="34" fill="#FFD866"/>
+  <circle cx="66" cy="112" r="16" fill="#FBD9E3"/>
+  <!-- ร่ม -->
+  <path d="M92 168a148 118 0 01296 0q-37-26-74 0-37-26-74 0-37-26-74 0-37-26-74 0z" fill="#F188A7"/>
+  <path d="M240 50v-14M240 160v92" stroke="#273564" stroke-width="8" stroke-linecap="round"/>
+  <!-- ผู้ใหญ่ซ้าย -->
+  <circle cx="178" cy="224" r="30" fill="#F6C7A4"/>
+  <path d="M148 222a30 30 0 0160-2q-28 2-42-16-4 14-18 18z" fill="#273564"/>
+  <path d="M130 345q0-84 48-84t48 84z" fill="#FFD866"/>
+  <!-- ผู้ใหญ่ขวา -->
+  <circle cx="302" cy="218" r="30" fill="#EFB78F"/>
+  <path d="M270 236q-8-52 32-52t34 52q-10-6-10-24-22 8-48-6-2 22-8 30z" fill="#6B4A3E"/>
+  <path d="M254 345q0-90 48-90t48 90z" fill="#84CFEE"/>
+  <!-- เด็ก -->
+  <circle cx="240" cy="276" r="24" fill="#F6C7A4"/>
+  <path d="M216 272q4-26 26-24t22 24q-26 2-36-12z" fill="#273564"/>
+  <path d="M206 350q0-48 34-48t34 48z" fill="#FFFFFF"/>
+  <g stroke="#273564" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M168 232q10 8 20 0M292 227q10 8 20 0M232 282q8 7 16 0"/>
+  </g>
+  <path d="M70 350h340" stroke="#273564" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+  <path d="M398 248c-14-16-38 2 0 30 38-28 14-46 0-30z" fill="#84CFEE"/>
+</svg>

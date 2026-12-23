@@ -1,0 +1,33 @@
+/* Mobile first: style.css คือจอมือถือ ส่วนนี้ขยายสำหรับจอใหญ่ และการพิมพ์ */
+
+@media (min-width: 600px) {
+  .grid.two, .grid.three, .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1.1fr .9fr; text-align: left; min-height: 65vh; }
+  .hero-actions { justify-content: flex-start; }
+  .hero .note { text-align: left; }
+}
+
+@media (max-width: 599px) {
+  .hero-actions .btn, .summary-actions .btn { width: 100%; }
+  .hero-art { max-width: 300px; order: -1; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  * { animation: none !important; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; display: block; font-size: 10.5pt; line-height: 1.5; min-height: 0; }
+  .topbar .btn, .progress, .actions, .no-print, dialog { display: none !important; }
+  .topbar { padding: 0 0 6pt; }
+  main { width: auto; padding: 0; }
+  .page-head { margin-bottom: 8pt; }
+  h1 { font-size: 16pt; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6pt; }
+  .summary-card { border: 1px solid #C9D5E8; padding: 8pt; break-inside: avoid; }
+  .icon-box { width: 24px; height: 24px; }
+  .disclaimer { break-inside: avoid; font-size: 8.5pt; }
+}

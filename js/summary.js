@@ -77,7 +77,11 @@ window.App = window.App || {};
   }
 
   function download(name, text, type) {
-    const url = URL.createObjectURL(new Blob([text], { type }));
+    downloadBlob(name, new Blob([text], { type }));
+  }
+
+  function downloadBlob(name, blob) {
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = name;
@@ -98,6 +102,6 @@ window.App = window.App || {};
     return { sent: true };
   }
 
-  App.summary = { build, toText, toPayload, fileName, download, send, thaiDate };
+  App.summary = { build, toText, toPayload, fileName, download, downloadBlob, send, thaiDate };
   if (typeof module !== 'undefined') module.exports = App.summary;
 })(window.App);

@@ -75,3 +75,10 @@ test('เปลี่ยนเป้าหมายแล้วต้องเ�
   s.goals = ['life'];
   assert.ok(form.validate('coverage', s).coverage);
 });
+
+test('ตัดบรรทัดรูปสรุปได้โดยข้อความไม่หาย', () => {
+  const image = require('../js/image.js');
+  const lines = image.wrap('สรุปความต้องการความคุ้มครอง ของคุณ', 10, (s) => s.length);
+  assert.ok(lines.length > 1);
+  assert.strictEqual(lines.join('').replace(/ /g, ''), 'สรุปความต้องการความคุ้มครองของคุณ');
+});

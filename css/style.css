@@ -15,7 +15,8 @@
   --radius: 20px;
   --shadow: 4px 4px 0 var(--sky-100);
   --font: "IBM Plex Sans Thai Looped", "Leelawadee UI", "Thonburi", system-ui, sans-serif;
-  --font-cute: "Mali", "IBM Plex Sans Thai Looped", "Leelawadee UI", "Thonburi", cursive;
+  --font-head: "Noto Serif Thai", "IBM Plex Sans Thai Looped", serif;
+  --font-ui: "Prompt", "IBM Plex Sans Thai Looped", "Leelawadee UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +28,8 @@ body {
   font: 16px/1.7 var(--font);
 }
 [hidden] { display: none !important; }
-h1, h2, .brand strong, .btn, .card strong, .eyebrow { font-family: var(--font-cute); font-weight: 600; }
+h1, h2 { font-family: var(--font-head); font-weight: 600; }
+.brand strong, .btn, .card strong, .eyebrow { font-family: var(--font-ui); font-weight: 500; }
 h1 { font-size: clamp(1.35rem, 4.5vw, 2.25rem); line-height: 1.55; margin: 0 0 .5rem; }
 h2 { font-size: 1.1rem; line-height: 1.5; margin: 0 0 .5rem; }
 p { margin: 0 0 .75rem; }
@@ -50,12 +52,12 @@ main.enter { animation: enter .4s ease both; }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .page-head { text-align: center; max-width: 720px; margin: 0 auto 1.5rem; }
-.eyebrow { display: inline-block; background: var(--yellow-100); border: 2px solid var(--yellow); border-radius: 99px; padding: .15rem .9rem; font-size: .85rem; font-weight: 600; }
+.eyebrow { display: inline-block; background: var(--yellow-100); border: 2px solid var(--yellow); border-radius: 99px; padding: .15rem .9rem; font-size: .85rem; }
 .lead { font-size: 1.05rem; }
 .note { font-size: .85rem; opacity: .85; text-align: center; margin-top: 1rem; }
 .center { text-align: center; margin-top: 1.5rem; }
 
-.btn { font: 600 1rem/1.4 var(--font-cute); min-height: 48px; padding: .7rem 1.4rem; border-radius: 99px; border: 2px solid var(--ink); cursor: pointer; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.btn { font: 500 1rem/1.4 var(--font-ui); min-height: 48px; padding: .7rem 1.4rem; border-radius: 99px; border: 2px solid var(--ink); cursor: pointer; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-primary { background: var(--pink); }
@@ -143,3 +145,5 @@ dialog::backdrop { background: rgba(39, 53, 100, .45); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.image-preview { display: block; width: 100%; max-height: 45vh; object-fit: contain; margin-top: .75rem; }

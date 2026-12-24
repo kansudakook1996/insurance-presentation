@@ -143,8 +143,7 @@
         <div class="summary-actions no-print">
           <button type="button" class="btn btn-secondary" data-action="prev">ย้อนกลับไปแก้ไข</button>
           <button type="button" class="btn btn-secondary" data-action="reset">เริ่มใหม่</button>
-          <button type="button" class="btn btn-secondary" data-action="print">พิมพ์สรุป / Save as PDF</button>
-          <button type="button" class="btn btn-primary" data-action="send">ส่งข้อมูลให้ตัวแทน</button>
+          <button type="button" class="btn btn-primary" data-action="image">บันทึกเป็นรูปภาพ</button>
         </div>
         ${disclaimers()}${agentCard()}`;
     }
@@ -254,17 +253,56 @@
     ]);
   }
 
-  function sendDialog() {
-    openDialog('ส่งข้อมูลให้ตัวแทน', `
-      <p>ข้อมูลในหน้าสรุปจะถูกเตรียมเป็นไฟล์ เพื่อให้คุณส่งให้ตัวแทนด้วยตัวเอง (เช่น ทาง LINE หรืออีเมล) ระบบไม่ส่งข้อมูลออกไปเอง</p>
+  function imageDialog() {
+    App.image.loadFonts();
+    const canShare = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }));
+    openDialog('บันทึกเป็นรูปภาพ', `
+      <p>บันทึกสรุปนี้เป็นรูป แล้วกดส่งให้ตัวแทนด้วยตัวเอง เช่น ทาง LINE ระบบไม่ส่งข้อมูลออกไปเอง</p>
       <label class="check"><input type="checkbox" id="share-consent"> <span>ฉันยินยอมให้ตัวแทนประกันชีวิตได้รับและใช้ข้อมูลนี้ เพื่อติดต่อและจัดทำข้อเสนอประกัน</span></label>
       <p class="error" id="share-error" role="alert" hidden>กรุณาติ๊กยินยอมก่อน</p>
-      <p class="note" id="share-status" role="status"></p>`, [
+      <p class="note" id="share-status" role="status"></p>
+      <img id="image-preview" class="image-preview" alt="รูปสรุปความต้องการความคุ้มครอง" hidden>`, [
       { label: 'ปิด' },
-      { label: 'คัดลอกข้อความ', keepOpen: true, run: () => withConsent(copyText) },
-      { label: 'ดาวน์โหลด JSON', keepOpen: true, run: () => withConsent(downloadJson) },
-      ...(navigator.share ? [{ label: 'แชร์…', cls: 'btn-primary', keepOpen: true, run: () => withConsent(share) }] : [])
+      { label: 'บันทึกรูป', cls: canShare ? 'btn-secondary' : 'btn-primary', keepOpen: true, run: () => withConsent(saveImage) },
+      ...(canShare ? [{ label: 'ส่งรูปให้ตัวแทน', cls: 'btn-primary', keepOpen: true, run: () => withConsent(shareImage) }] : [])
     ]);
+  }
+
+  async function makeImage() {
+    await App.image.loadFonts();
+    const agent = C.agent;
+    const canvas = App.image.draw(summary.build(state, C), {
+      name: state.profile.nickname.trim(),
+      date: summary.thaiDate(todayIso()),
+      agent: `ตัวแทน: ${agent.name} • เลขที่ใบอนุญาต ${agent.licenseNo}`,
+      disclaimers: C.disclaimers
+    });
+    const url = canvas.toDataURL('image/png');
+    const preview = $('#image-preview');
+    preview.src = url;
+    preview.hidden = false;
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    return { blob, name: summary.fileName().replace(/json$/, 'png') };
+  }
+
+  async function saveImage() {
+    try {
+      const { blob, name } = await makeImage();
+      summary.downloadBlob(name, blob);
+      status('บันทึกรูปแล้ว ส่งให้ตัวแทนได้เลย ถ้าไม่พบรูป ให้กดค้างที่รูปด้านล่างแล้วเลือกบันทึก');
+    } catch (e) {
+      status('สร้างรูปไม่ได้ กรุณาใช้การจับภาพหน้าจอแทน');
+    }
+  }
+
+  async function shareImage() {
+    try {
+      const { blob, name } = await makeImage();
+      await navigator.share({ files: [new File([blob], name, { type: 'image/png' })] });
+      status('เลือกแชทของตัวแทน แล้วกดส่งได้เลย');
+    } catch (e) {
+      status(e.name === 'AbortError' ? 'ยกเลิกการแชร์' : 'แชร์ไม่ได้ กรุณากดบันทึกรูป');
+    }
   }
 
   function withConsent(fn) {
@@ -273,32 +311,7 @@
     if (ok) fn();
   }
 
-  const payload = () => summary.toPayload(state, summary.build(state, C), C);
   const status = (msg) => { $('#share-status').textContent = msg; };
-
-  function downloadJson() {
-    summary.download(summary.fileName(), JSON.stringify(payload(), null, 2), 'application/json');
-    status('ดาวน์โหลดแล้ว กรุณาส่งไฟล์ให้ตัวแทนของคุณ');
-  }
-
-  async function copyText() {
-    const text = summary.toText(summary.build(state, C), C);
-    try {
-      await navigator.clipboard.writeText(text);
-      status('คัดลอกแล้ว นำไปวางในแชทกับตัวแทนได้เลย');
-    } catch (e) {
-      status('คัดลอกอัตโนมัติไม่ได้ กรุณาใช้ปุ่มดาวน์โหลด หรือพิมพ์เป็น PDF');
-    }
-  }
-
-  async function share() {
-    try {
-      await navigator.share({ title: 'สรุปความต้องการความคุ้มครอง', text: summary.toText(summary.build(state, C), C) });
-      status('เปิดหน้าต่างแชร์แล้ว');
-    } catch (e) {
-      status(e.name === 'AbortError' ? 'ยกเลิกการแชร์' : 'แชร์ไม่ได้ กรุณาใช้คัดลอกหรือดาวน์โหลด');
-    }
-  }
 
   const actions = {
     start,
@@ -322,8 +335,7 @@
         go(bad ? bad.id : 'summary');
       } else go(nav.step(page, 1, state));
     },
-    print: () => window.print(),
-    send: sendDialog
+    image: imageDialog
   };
 
   document.addEventListener('click', (e) => {
